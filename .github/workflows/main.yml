@@ -19,6 +19,7 @@ jobs:
       - name: Run alert
         env:
           KAVENEGAR_API_KEY: ${{ secrets.KAVENEGAR_API_KEY }}
+          KAVENEGAR_SENDER: ${{ secrets.KAVENEGAR_SENDER }}
           RECEIVER: ${{ secrets.RECEIVER }}
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
         run: python check_once.py "${{ github.event_name == 'workflow_dispatch' && 'test' || 'run' }}"
