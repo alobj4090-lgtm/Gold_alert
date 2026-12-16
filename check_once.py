@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -56,8 +57,13 @@ def send_sms(text):
     if SENDER:
         params["sender"] = SENDER
     data = urllib.parse.urlencode(params).encode()
-    with urllib.request.urlopen(url, data=data, timeout=20) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(url, data=data, timeout=20) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        print("KAVENEGAR ERROR:", e.code, e.read().decode("utf-8", "replace"))
+        print("SENDER USED:", repr(SENDER))
+        sys.exit(1)
 
 
 def main():
